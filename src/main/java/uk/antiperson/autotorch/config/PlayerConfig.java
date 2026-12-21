@@ -26,6 +26,19 @@ public class PlayerConfig extends Configuration {
         addToConfigRegistry(new ConfigItem.IntegerConfigItem("wall-torch-height", 0, 4));
         addToConfigRegistry(new ConfigItem.IntegerConfigItem("radius", 1, 10));
         addToConfigRegistry(new ConfigItem.IntegerConfigItem("light-level", 0, 12));
+        addToConfigRegistry(new ConfigItem.IntegerConfigItem("y-min", -64, 319));
+        addToConfigRegistry(new ConfigItem.IntegerConfigItem("y-max", -63, 320));
+        for (ConfigItem item : getConfigRegistry().values()) {
+            if (!(item instanceof ConfigItem.IntegerConfigItem as)) {
+                continue;
+            }
+            int value = getFileConfiguration().getInt(item.getPath());
+            if (value < as.getMinBound() || value > as.getMaxBound()) {
+                autoTorch.getLogger().warning("Config value " + item.getPath() + " in " + getFile().getName() +
+                        " is out of bounds, resetting to default");
+                getFileConfiguration().set(item.getPath(), as.getMinBound());
+            }
+        }
     }
 
     public int getRadius() {

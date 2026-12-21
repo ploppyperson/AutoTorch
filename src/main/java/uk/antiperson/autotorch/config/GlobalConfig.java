@@ -25,4 +25,8 @@ public class GlobalConfig extends Configuration {
     public boolean isBlockTypeBlacklisted(Block block) {
         return getFileConfiguration().getStringList("block-type-blacklist").contains(block.getType().toString());
     }
+
+    public boolean useMenuGui() {
+        return getFileConfiguration().getBoolean("use-menu-gui");
+    }
 }

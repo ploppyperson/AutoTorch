@@ -6,4 +6,6 @@ block-type-blacklist: []
 world-blacklist: []
 # Whether torches should be taken from the inventory of players
 torches-from-inventory: true
+# Use menu-based GUI; otherwise, use inventory-based GUI
+use-menu-gui: true
 
