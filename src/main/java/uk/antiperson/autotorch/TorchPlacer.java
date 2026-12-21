@@ -211,6 +211,7 @@ public class TorchPlacer {
             case NORMAL -> Material.TORCH;
             case SOUL -> Material.SOUL_TORCH;
             case REDSTONE -> Material.REDSTONE_TORCH;
+            case COPPER -> Material.COPPER_TORCH;
         };
     }
 
@@ -219,6 +220,7 @@ public class TorchPlacer {
             case NORMAL -> Material.WALL_TORCH;
             case SOUL -> Material.SOUL_WALL_TORCH;
             case REDSTONE -> Material.REDSTONE_WALL_TORCH;
+            case COPPER -> Material.COPPER_WALL_TORCH;
         };
     }
 

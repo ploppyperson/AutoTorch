@@ -100,6 +100,7 @@ public class PlayerConfig extends Configuration {
     public enum TorchType {
         NORMAL,
         REDSTONE,
-        SOUL
+        SOUL,
+        COPPER
     }
 }
