@@ -24,6 +24,8 @@ public class PlayerConfig extends Configuration {
         addToConfigRegistry(new ConfigItem.EnumConfigItem("take-torches-from", TorchLocation.class));
         addToConfigRegistry(new ConfigItem.EnumConfigItem("wall-torch-side", WallTorchSide.class));
         addToConfigRegistry(new ConfigItem.IntegerConfigItem("wall-torch-height", 0, 4));
+        addToConfigRegistry(new ConfigItem.IntegerConfigItem("radius", 1, 10));
+        addToConfigRegistry(new ConfigItem.IntegerConfigItem("light-level", 0, 12));
     }
 
     public int getRadius() {

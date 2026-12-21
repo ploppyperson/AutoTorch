@@ -33,9 +33,11 @@ public class GuiCommand implements CommandExecutor {
         TorchPlacer torchPlacer = autoTorch.getPlacerManager().getTorchPlacer((Player) sender);
         Gui gui = new Gui((Player) sender);
         autoTorch.getGuiManager().watch(gui);
-        ConfigGui configGui = new ConfigGui(torchPlacer.getPlayerConfig(), ptc);
-        gui.addPage(0, configGui.createPage(gui.getPlayer()));
-        gui.show();
+        //ConfigGui configGui = new ConfigGui(torchPlacer.getPlayerConfig(), ptc);
+        //gui.addPage(0, configGui.createPage(gui.getPlayer()));
+        //gui.show();
+        ConfigMenu configMenu = new ConfigMenu(torchPlacer.getPlayerConfig(), ptc);
+        configMenu.create((Player) sender);
         return false;
     }
 }
