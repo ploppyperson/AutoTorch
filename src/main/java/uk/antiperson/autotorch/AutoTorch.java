@@ -42,7 +42,7 @@ public final class AutoTorch extends JavaPlugin {
         getCommand("autotorch").setExecutor(new GuiCommand(this));
         getCommand("autotorchadmin").setExecutor(new AdminCommand(this));
         new Metrics(this, 3186);
-        Updater updater = new Updater(this,28904);
+        Updater updater = new Updater(this,"autotorch-ploppyperson");
         updater.checkUpdate().whenComplete(((updateResult, throwable) -> {
             switch (updateResult.getResult()) {
                 case NONE: getLogger().info("No update is currently available."); break;
