@@ -77,12 +77,15 @@ public class ConfigMenu {
             return DialogInput.bool(guiKey, Component.text("Enable " + translation.getFileConfiguration().getString(key))).initial(configuration.getFileConfiguration().getBoolean(key)).build();
         }
         if (object instanceof Integer) {
-            int lowerBound = -64;
-            int upperBound = 319;
+            int lowerBound = -500;
+            int upperBound = 500;
             if (configItem instanceof ConfigItem.IntegerConfigItem) {
                 ConfigItem.IntegerConfigItem integerConfigItem = (ConfigItem.IntegerConfigItem) configItem;
                 lowerBound = integerConfigItem.getMinBound();
                 upperBound = integerConfigItem.getMaxBound();
+            }
+            if (lowerBound == -500 && upperBound == 500) {
+                throw new RuntimeException("Integer config item " + key + " has unset bounds");
             }
             return DialogInput.numberRange(guiKey,
                     Component.text(translation.getFileConfiguration().getString(key)),

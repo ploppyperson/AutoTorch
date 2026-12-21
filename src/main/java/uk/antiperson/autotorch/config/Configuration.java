@@ -10,6 +10,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -104,6 +105,10 @@ public abstract class Configuration {
 
     public ConfigItem getFromConfigRegistry(String path) {
         return configRegistry.get(path);
+    }
+
+    public Map<String, ConfigItem> getConfigRegistry() {
+        return configRegistry;
     }
 
 }
