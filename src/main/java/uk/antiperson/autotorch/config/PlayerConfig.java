@@ -28,6 +28,7 @@ public class PlayerConfig extends Configuration {
         addToConfigRegistry(new ConfigItem.IntegerConfigItem("light-level", 0, 12));
         addToConfigRegistry(new ConfigItem.IntegerConfigItem("y-min", -64, 319));
         addToConfigRegistry(new ConfigItem.IntegerConfigItem("y-max", -63, 320));
+        addToConfigRegistry(new ConfigItem.EnumConfigItem("torch-type", TorchType.class));
         for (ConfigItem item : getConfigRegistry().values()) {
             if (!(item instanceof ConfigItem.IntegerConfigItem as)) {
                 continue;
@@ -81,6 +82,10 @@ public class PlayerConfig extends Configuration {
         getFileConfiguration().set("placing-enabled", enabled);
     }
 
+    public TorchType getTorchType() {
+        return TorchType.valueOf(getFileConfiguration().getString("torch-type"));
+    }
+
     public enum TorchLocation {
         HAND,
         OFF_HAND,
@@ -90,5 +95,11 @@ public class PlayerConfig extends Configuration {
     public enum WallTorchSide {
         RIGHT,
         LEFT
+    }
+
+    public enum TorchType {
+        NORMAL,
+        REDSTONE,
+        SOUL
     }
 }

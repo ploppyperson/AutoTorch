@@ -126,7 +126,7 @@ public class TorchPlacer {
             if (setTorch(torchBlock)) {
                 if (attachWall != BlockFace.UP) {
                     BlockState blockState = torchBlock.getState();
-                    Directional directional = (Directional) Material.WALL_TORCH.createBlockData();
+                    Directional directional = (Directional) getWallTorchMaterial().createBlockData();
                     directional.setFacing(attachWall);
                     blockState.setBlockData(directional);
                     blockState.update(true);
@@ -140,7 +140,7 @@ public class TorchPlacer {
         if (!removeTorches()) {
             return false;
         }
-        suggestTorch.setType(Material.TORCH);
+        suggestTorch.setType(getTorchMaterial());
         return true;
     }
 
@@ -163,13 +163,13 @@ public class TorchPlacer {
         switch (getPlayerConfig().getTorchLocation()) {
             case OFF_HAND:
                 ItemStack offHand = getPlayer().getInventory().getItem(EquipmentSlot.OFF_HAND);
-                if (offHand.getType() == Material.TORCH) {
+                if (offHand.getType() == getTorchMaterial()) {
                     return offHand;
                 }
                 break;
             case HAND:
                 ItemStack hand = getPlayer().getInventory().getItem(EquipmentSlot.HAND);
-                if (hand.getType() == Material.TORCH) {
+                if (hand.getType() == getTorchMaterial()) {
                     return hand;
                 }
                 break;
@@ -178,7 +178,7 @@ public class TorchPlacer {
                     if (item == null) {
                         continue;
                     }
-                    if (item.getType() != Material.TORCH) {
+                    if (item.getType() != getTorchMaterial()) {
                         continue;
                     }
                     return item;
@@ -204,6 +204,22 @@ public class TorchPlacer {
             return block.getBlockData().isFaceSturdy(face, BlockSupport.FULL);
         }
         return block.getType().isSolid();
+    }
+
+    public Material getTorchMaterial() {
+        return switch (getPlayerConfig().getTorchType()) {
+            case NORMAL -> Material.TORCH;
+            case SOUL -> Material.SOUL_TORCH;
+            case REDSTONE -> Material.REDSTONE_TORCH;
+        };
+    }
+
+    public Material getWallTorchMaterial() {
+        return switch (getPlayerConfig().getTorchType()) {
+            case NORMAL -> Material.WALL_TORCH;
+            case SOUL -> Material.SOUL_WALL_TORCH;
+            case REDSTONE -> Material.REDSTONE_WALL_TORCH;
+        };
     }
 
     public Player getPlayer() {
