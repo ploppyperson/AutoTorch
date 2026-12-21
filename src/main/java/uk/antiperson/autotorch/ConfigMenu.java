@@ -53,9 +53,7 @@ public class ConfigMenu {
                                     read = view.getText(input.key());
                                 }
                                 configuration.getFileConfiguration().set(key, read);
-                                System.out.println(input.key() + " " + read);
                             }
-                            System.out.println("FSDF");
                             try {
                                 configuration.save();
                             } catch (IOException e) {
