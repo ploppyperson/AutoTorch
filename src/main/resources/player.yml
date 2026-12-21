@@ -17,3 +17,5 @@ light-level: 3
 y-min: -100
 # The maximum y level where torches can be placed
 y-max: 150
+# The type of torch to place. Options: NORMAL, REDSTONE, SOUL
+torch-type: NORMAL
