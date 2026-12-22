@@ -22,20 +22,9 @@ import java.util.Map;
 
 public class TorchPlacer {
 
-    private static final boolean BLOCKDATA_HAS_STURDY;
-
     private static final Map<BlockFace, ArrayDeque<BlockFace>> SEQUENTIAL_FACES = new HashMap<>();
 
     static {
-        boolean HAS_STURDY1;
-        try {
-            Class.forName("org.bukkit.block.data.BlockData");
-            org.bukkit.block.data.BlockData.class.getMethod("isFaceSturdy", BlockFace.class, BlockSupport.class);
-            HAS_STURDY1 = true;
-        } catch (ClassNotFoundException | NoSuchMethodException e) {
-            HAS_STURDY1 = false;
-        }
-        BLOCKDATA_HAS_STURDY = HAS_STURDY1;
         for (int i = 0; i < 4; i++) {
             ArrayDeque<BlockFace> faceQueue = new ArrayDeque<>();
             for (int j = 0; j < 4; j++) {
@@ -200,10 +189,7 @@ public class TorchPlacer {
         if (autoTorch.getGlobalConfig().isBlockTypeBlacklisted(block)) {
             return false;
         }
-        if (BLOCKDATA_HAS_STURDY) {
-            return block.getBlockData().isFaceSturdy(face, BlockSupport.FULL);
-        }
-        return block.getType().isSolid();
+        return block.getBlockData().isFaceSturdy(face, BlockSupport.FULL);
     }
 
     public Material getTorchMaterial() {
