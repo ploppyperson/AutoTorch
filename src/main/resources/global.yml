@@ -8,4 +8,8 @@ world-blacklist: []
 torches-from-inventory: true
 # Use menu-based GUI; otherwise, use inventory-based GUI
 use-menu-gui: true
+# Warn players when they run out of torches
+warn-no-torches: true
+# The message to send to players when they run out of torches
+warn-no-torches-message: "Automatic torch placing is paused as you have no torches left."
 

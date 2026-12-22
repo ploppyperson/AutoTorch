@@ -3,6 +3,7 @@ package uk.antiperson.autotorch;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.BlockState;
@@ -41,10 +42,12 @@ public class TorchPlacer {
     private final Player player;
     private final AutoTorch autoTorch;
     private PlayerConfig playerConfig;
+    private boolean warned;
 
     public TorchPlacer(AutoTorch autoTorch, Player player) {
         this.autoTorch = autoTorch;
         this.player = player;
+        this.warned = false;
     }
 
     public PlayerConfig getPlayerConfig() {
@@ -130,6 +133,7 @@ public class TorchPlacer {
             return false;
         }
         suggestTorch.setType(getTorchMaterial());
+        warned = false;
         return true;
     }
 
@@ -142,6 +146,14 @@ public class TorchPlacer {
         }
         ItemStack toModify = locateTorches();
         if (toModify == null) {
+            if (warned) {
+                return false;
+            }
+            if (autoTorch.getGlobalConfig().isWarnNoTorch()) {
+                player.playSound(player, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+                player.sendMessage(autoTorch.getGlobalConfig().getWarnNoTorchMessage());
+                warned = true;
+            }
             return false;
         }
         remove(toModify);
