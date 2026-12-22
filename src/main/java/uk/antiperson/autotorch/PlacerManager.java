@@ -17,6 +17,10 @@ public class PlacerManager {
     }
 
     public TorchPlacer getTorchPlacer(Player player) {
+        return placer.get(player.getUniqueId());
+    }
+
+    public TorchPlacer addTorchPlacer(Player player) {
         TorchPlacer torchPlacer = placer.get(player.getUniqueId());
         if (torchPlacer == null) {
             torchPlacer = new TorchPlacer(autoTorch, player);
